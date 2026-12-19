@@ -43,7 +43,8 @@ A guide to installing Armbian on the H96 Max V11 (RK3318_V1.4 blue PCB)
 
 # Install Home Assistant  
 
-### First, you need to activate autologin after boot-up:  
+### Autologin after boot-up
+First, you need to activate autologin after boot-up:  
 * Press `Win+X`, `I`, `Enter`. A PowerShell/Terminal window will open.  
 * Enter the following command, substituting the words in angle brackets with actual values: `ssh <IP address from the previous step> -l <name for the regular user>`  
 * Enter this command (make sure you change YOUR_USER with your real user)  
@@ -62,4 +63,64 @@ A guide to installing Armbian on the H96 Max V11 (RK3318_V1.4 blue PCB)
   sudo systemctl enable getty@tty1.service
   sudo reboot
   ```
-### Install Home Assistant
+### Install Home Assistant  
+* Run the following commands as root (`su -` or `sudo su -` on machines with sudo installed):  
+* Transition from the default Debian networking service ifupdown to NetworkManager and systemd-resolved, run the following commands:
+  ```
+  apt install \
+  network-manager \
+  systemd-resolved
+  ```  
+* Install Docker-CE, OS Agent and Supervised dependencies which aren't part of the package dependencies with this command:
+  ```
+  apt install \
+  curl \
+  udisks2
+  ```  
+* Install Docker-CE with the following command (you need to wait some time...):
+  ```
+  curl -fsSL get.docker.com | sh
+  ```  
+* Install the OS-Agent:  
+  * first you need to download the .deb package from [Home-Assistant/OS-Agent](https://github.com/home-assistant/os-agent/releases) make sure your deb file is aarch64 (eg. os-agent_1.14.1_linux_aarch64.deb)
+    ```wget https://github.com/home-assistant/os-agent/releases/download/1.14.1/os-agent_1.14.1_linux_aarch64.deb```  
+  * Next install the package:
+    ```sudo dpkg -i os-agent_1.14.1_linux_aarch64.deb```  
+  * You can test if the installation was successful by running
+    ```busctl introspect --system io.hass.os /io/hass/os```
+    Make sure this not return an error.  
+* Install the Home Assistant Supervised Debian Package
+  ```
+  mkdir -p /opt/homeassistant/config /opt/esphome/config
+  cd /opt/homeassistant
+  cat > docker-compose.yml << 'EOF'
+  services:
+  homeassistant:
+    container_name: homeassistant
+    image: ghcr.io/home-assistant/home-assistant:stable
+    volumes:
+      - /opt/homeassistant/config:/config
+      - /etc/localtime:/etc/localtime:ro
+      - /run/dbus:/run/dbus:ro
+    restart: unless-stopped
+    privileged: true
+    network_mode: host
+
+  esphome:
+    container_name: esphome
+    image: ghcr.io/esphome/esphome
+    volumes:
+      - /opt/esphome/config:/config
+      - /etc/localtime:/etc/localtime:ro
+    restart: unless-stopped
+    privileged: true
+    network_mode: host
+  EOF
+  
+  docker compose up -d
+
+  docker ps 
+  ```  
+After installation you can access to device with these address
+**Home Assistant:** http://BOX_IP:8123
+**ESPHome dashboard:** http://BOX-IP:6052
