@@ -35,8 +35,8 @@ A guide to installing Armbian on the H96 Max V11 (RK3318_V1.4 blue PCB)
 * Now it's time to fix the settings for the Wi-Fi chip that doesn't work out of the box on the H96 Max V11. To delete the old settings, copy the command `sudo rm -f /usr/lib/firmware/brcm/brcmfmac4334-sdio.rockchip,rk3318-box.txt` and paste it by right-clicking in the SSH window, then press Enter;  
 * To create the new settings file, enter (copy-paste) the command `sudo nano /usr/lib/firmware/brcm/brcmfmac4334-sdio.rockchip,rk3318-box.txt`  
 * The nano text editor will open with a new empty file;  
-* Now open [this small text file](https://github.com/pistapasta/ARMBIAN-Multitool-RK3318/blob/main/brcmfmac4334-sdio.rockchip%2Crk3318-box.txt), press Ctrl-A to select all text in it, then Ctrl-C to copy it to the clipboard;  
-* Switch to the SSH window, right-click to paste the copied text to nano then press Ctrl-S to save and Ctrl-X to exit;  
-    * Enter (or copy-paste) the command `sudo reboot -f` to reboot Armbian. After that you can either close the SSH window and proceed with the physical console or start a new SSH session once Armbian has restarted;  
-    * Enter (or copy-paste) the command `sudo apt update && sudo apt install armbian-config`  
-    * After the update and installation is completed, run armbian-config to configure various software and hardware settings (including Wi-Fi). It is recommended to select "Freeze" in System settings to disable Armbian kernel upgrades because our kernel is compiled with custom patches enabling HDMI output on H96 Max V11 to work properly that are unavailable in other kernel versions.  
+* Now open [this small text file](https://github.com/pistapasta/ARMBIAN-Multitool-RK3318/blob/main/brcmfmac4334-sdio.rockchip%2Crk3318-box.txt), copy all the text in raw (you can simply select the copy button inside the frame);  
+* Switch to the SSH window, right-click to paste the copied text to nano then press `Ctrl-S` to save and `Ctrl-X` to exit;  
+* Enter (or copy-paste) the command `sudo reboot -f` to reboot Armbian. After that you can either close the SSH window and proceed with the physical console or start a new SSH session once Armbian has restarted;  
+* Enter (or copy-paste) the command `sudo apt update && sudo apt install armbian-config`  
+* After the update and installation is completed, run armbian-config to configure various software and hardware settings (including Wi-Fi). It is recommended to select "Freeze" in System settings to disable Armbian kernel upgrades because our kernel is compiled with custom patches enabling HDMI output on H96 Max V11 to work properly that are unavailable in other kernel versions.  
