@@ -122,5 +122,6 @@ First, you need to activate autologin after boot-up:
   docker ps 
   ```  
 After installation you can access to device with these address:  
-**Home Assistant:** http://BOX_IP:8123  
-**ESPHome dashboard:** http://BOX-IP:6052  
+**Home Assistant:** `http://BOX_IP:8123`  
+**ESPHome dashboard:** `http://BOX-IP:6052`  
+
