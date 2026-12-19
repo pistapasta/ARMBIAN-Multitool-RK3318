@@ -4,7 +4,7 @@ A guide to installing Armbian on the H96 Max V11 (RK3318_V1.4 blue PCB)
  
 <img width="1490" height="1508" alt="H96-Max-v11_PCB(front)- jpg cb675bd018663038d43a69c414afe19e" src="https://github.com/user-attachments/assets/f0476e67-115a-4e07-b5e2-7194e807d1c8" />
 
-** What you will need **
+#What you will need
     • Your H96 Max V11 TV box with the power supply and the HDMI cable that came with it;
     • A TV or a monitor with an HDMI port;
     • A wired USB keyboard (or a wireless one with a USB dongle);
@@ -13,7 +13,7 @@ A guide to installing Armbian on the H96 Max V11 (RK3318_V1.4 blue PCB)
     • A USB card reader for Micro SD cards;
     • A Windows PC connected to your home network;
 
-** Installation steps **
+#Installation steps
     * Download the  Armbian image [here](https://github.com/armbian/community/releases) (search for a version with Rk3318-box_resolute_current in namefile) and a copy of Multitool avaible [here](https://github.com/pistapasta/ARMBIAN-Multitool-RK3318/releases/download/Multitool/multitool.img.xz);
     * Burn the Multitool on the SD card using [Rufus](https://rufus.ie/) (no need to change any settings, just click "SELECT" and locate multitool.img.xz or drag and drop the file on Rufus and then click "START");
     * Connect your TV box to the TV or monitor, connect the keyboard, plug in the Multitool SD card and then plug in the power cord;
