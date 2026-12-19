@@ -30,7 +30,7 @@ A guide to installing Armbian on the H96 Max V11 (RK3318_V1.4 blue PCB)
 * You will be taken to the login prompt. Log in with the name/password for the regular user you've created;  
 * Connect your TV box to your home network router with an Ethernet cable;  
 * In Armbian, enter the command `sudo cat /run/motd.dynamic` and note the IP address assigned by the router to the TV box;  
-* Now you will need to connect to your TV box on the home network via the SSH protocol. If you're running Windows 10 or later, press `Win+X`, `I`, `Enter`. A PowerShell/Terminal window will open. Enter the following command, substituting the words in angle brackets with actual values: `ssh <IP address from the previous step> -l <name for the regular user>`. Type yes at the prompt asking if you really want to connect to this unknown host. At the next prompt that appears, enter the password for the regular user you've created. Skip the next step;  
+* Now you will need to connect to your TV box on the home network via the SSH protocol. If you're running Windows 10 or later, press `Win+X`, `I`, `Enter`. A PowerShell/Terminal window will open. Enter the following command, substituting the words in angle brackets with actual values: `ssh <IP address from the previous step> -l <name for the regular user>`. Type `yes` at the prompt asking if you really want to connect to this unknown host. At the next prompt that appears, enter the password for the regular user you've created. Skip the next step;  
 * If you're running an older version of Windows, you will need to download [PuTTY](https://putty.org/), an SSH and Telnet client, set up an SSH connection to your TV box with the IP address above and log in with the name/password for the regular user;  
 * Now it's time to fix the settings for the Wi-Fi chip that doesn't work out of the box on the H96 Max V11. To delete the old settings, copy the command `sudo rm -f /usr/lib/firmware/brcm/brcmfmac4334-sdio.rockchip,rk3318-box.txt` and paste it by right-clicking in the SSH window, then press Enter;  
 * To create the new settings file, enter (copy-paste) the command `sudo nano /usr/lib/firmware/brcm/brcmfmac4334-sdio.rockchip,rk3318-box.txt`  
@@ -40,3 +40,26 @@ A guide to installing Armbian on the H96 Max V11 (RK3318_V1.4 blue PCB)
 * Enter (or copy-paste) the command `sudo reboot -f` to reboot Armbian. After that you can either close the SSH window and proceed with the physical console or start a new SSH session once Armbian has restarted;  
 * Enter (or copy-paste) the command `sudo apt update && sudo apt install armbian-config`  
 * After the update and installation is completed, run `armbian-config` to configure various software and hardware settings (including Wi-Fi). It is recommended to select "Freeze" in System settings to disable Armbian kernel upgrades because our kernel is compiled with custom patches enabling HDMI output on H96 Max V11 to work properly that are unavailable in other kernel versions.  
+
+# Install Home Assistant  
+
+### First, you need to activate autologin after boot-up:  
+* Press `Win+X`, `I`, `Enter`. A PowerShell/Terminal window will open.  
+* Enter the following command, substituting the words in angle brackets with actual values: `ssh <IP address from the previous step> -l <name for the regular user>`  
+* Enter this command (make sure you change YOUR_USER with your real user)  
+  ```
+  sudo mkdir -p /etc/systemd/system/getty@tty1.service.d
+  sudo tee /etc/systemd/system/getty@tty1.service.d/autologin.conf >/dev/null <<'EOF'
+  [Service]
+  ExecStart=
+  ExecStart=-/sbin/agetty --autologin YOUR_USER --noclear %I $TERM
+  EOF
+  ```  
+* insert user password  
+* After that, you need to reboot with these commands:  
+  ```
+  sudo systemctl daemon-reload
+  sudo systemctl enable getty@tty1.service
+  sudo reboot
+  ```
+### Install Home Assistant
