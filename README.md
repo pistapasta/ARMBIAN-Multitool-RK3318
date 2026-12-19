@@ -82,14 +82,14 @@ First, you need to activate autologin after boot-up:
   curl -fsSL get.docker.com | sh
   ```  
 * Install the OS-Agent:  
-  * first you need to download the .deb package from [Home-Assistant/OS-Agent](https://github.com/home-assistant/os-agent/releases) make sure your deb file is aarch64 (eg. os-agent_1.14.1_linux_aarch64.deb)
+  * first you need to download the .deb package from [Home-Assistant/OS-Agent](https://github.com/home-assistant/os-agent/releases)  make sure your deb file is aarch64 (eg. os-agent_1.14.1_linux_aarch64.deb)  
     ```wget https://github.com/home-assistant/os-agent/releases/download/1.14.1/os-agent_1.14.1_linux_aarch64.deb```  
-  * Next install the package:
+  * Next install the package:  
     ```sudo dpkg -i os-agent_1.14.1_linux_aarch64.deb```  
-  * You can test if the installation was successful by running
-    ```busctl introspect --system io.hass.os /io/hass/os```
+  * You can test if the installation was successful by running:  
+    ```busctl introspect --system io.hass.os /io/hass/os```  
     Make sure this not return an error.  
-* Install the Home Assistant Supervised Debian Package
+* Install the Home Assistant Supervised Debian Package  
   ```
   mkdir -p /opt/homeassistant/config /opt/esphome/config
   cd /opt/homeassistant
@@ -121,6 +121,6 @@ First, you need to activate autologin after boot-up:
 
   docker ps 
   ```  
-After installation you can access to device with these address
-**Home Assistant:** http://BOX_IP:8123
-**ESPHome dashboard:** http://BOX-IP:6052
+After installation you can access to device with these address:  
+**Home Assistant:** http://BOX_IP:8123  
+**ESPHome dashboard:** http://BOX-IP:6052  
