@@ -121,7 +121,17 @@ First, you need to activate autologin after boot-up:
 
   docker ps 
   ```  
-After installation you can access to device with these address:  
+### After installation you can access to device with these address:  
 **Home Assistant:** `http://BOX_IP:8123`  
 **ESPHome dashboard:** `http://BOX-IP:6052`  
 
+### Setup Zero-Tier Access   
+
+* Register on [Zero-Tier Site](https://central.zerotier.com/)  
+* Create a new Network and copy the ID (make sure your network is private)  
+* Press `Win+X`, `I`, `Enter`. A PowerShell/Terminal window will open.  
+* Enter the following command, substituting the words in angle brackets with actual values: `ssh <IP address from the previous step> -l <name for the regular user>`
+* Enter ``` sudo armbian-config --cmd ZTR001 ``` and wait the installation.  
+* enter ``` sudo zerotier-cli join <NETWORK_ID> ``` where <NETWORK_ID> is the ID copied before.  
+* Return on [Zero-Tier Site](https://central.zerotier.com/) and allow all Pending Authorizations.
+Now by this site you can edit all network parameters and all Pending Authorizations. 
